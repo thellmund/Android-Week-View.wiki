@@ -66,5 +66,6 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `int getTodayBackgroundColor()`: Returns the color that is used as the background of the _current_ day.
 - `setTodayBackgroundColor(int todayBackgroundColor)`: Returns the color that is used as the background of the _current_ day.
 
+_Incomplete. Will be updated shortly._
 
 

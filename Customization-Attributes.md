@@ -1,5 +1,3 @@
-# Customization Attributes
-
 Many aspects of `WeekView` and the individual event chips can be customized – both in XML as well as in code.
 
 ## XML attributes

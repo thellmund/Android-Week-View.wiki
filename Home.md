@@ -59,8 +59,9 @@ public class CalendarItem implements WeekViewDisplayable<CalendarItem> {
     
     @Override
     public WeekViewEvent<CalendarItem> toWeekViewEvent() {
-        // Note: It's important to pass "this" as the last argument to WeekViewEvent's constructor.
-        // This way, the EventClickListener can return this object in its onEventClick() method.
+        // Note: It's important to pass "this" as the last argument to 
+        // WeekViewEvent's constructor. This way, the EventClickListener 
+        // can return this object in its onEventClick() method.
         boolean isAllDay = DateUtils.isAllDay(startTime, endTime);
         return new WeekViewEvent<>(
             id, title, startTime.toGregorianCalendar(), 

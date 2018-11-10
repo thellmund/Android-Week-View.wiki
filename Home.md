@@ -23,7 +23,7 @@ implementation 'com.github.thellmund:Android-Week-View:3.0'
 
 ## Usage
 
-First, you need to add a `WeekView` in your XML layout file. You can find a list of all available attributes on the Attributes page.
+First, you need to add a `WeekView` in your XML layout file. You can find a list of all available attributes under [Attributes](https://github.com/thellmund/Android-Week-View/wiki/Customization-Attributes).
 ```xml
 <com.alamkanak.weekview.ui.WeekView
     android:id="@+id/weekView"
@@ -71,7 +71,7 @@ public class CalendarItem implements WeekViewDisplayable<CalendarItem> {
 }
 ```
 
-Lastly, you can attach various listeners to a `WeekView`. The example code below highlights the most common ones. For a full list of available listeners, check out the Listeners page.
+Lastly, you can attach various listeners to a `WeekView`. The example code below highlights the most common ones. For a full list of available listeners, check out [Listeners](https://github.com/thellmund/Android-Week-View/wiki/Listeners).
 
 ```java
 WeekView<CalendarItem> weekView = (WeekView) findViewById(R.id.weekView);

@@ -1,5 +1,3 @@
-# Android-Week-View wiki
-
 ## Features
 
 * Display single-day or multi-day calendar views in your app

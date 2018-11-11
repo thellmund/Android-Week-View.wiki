@@ -23,7 +23,9 @@ implementation 'com.github.thellmund:Android-Week-View:3.0'
 
 ## Usage
 
-First, you need to add a `WeekView` in your XML layout file. You can find a list of all available attributes under [Attributes](https://github.com/thellmund/Android-Week-View/wiki/Customization-Attributes).
+First, become familiar with the [WeekView nomenclature](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature).
+
+You need to add a `WeekView` in your XML layout file. You can find a list of all available attributes under [Attributes](https://github.com/thellmund/Android-Week-View/wiki/Customization-Attributes).
 ```xml
 <com.alamkanak.weekview.ui.WeekView
     android:id="@+id/weekView"

@@ -65,7 +65,53 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setHourSeparatorColor(int hourSeparatorColor)`: Sets the color that is used for the hour separator lines within each day.
 - `int getTodayBackgroundColor()`: Returns the color that is used as the background of the _current_ day.
 - `setTodayBackgroundColor(int todayBackgroundColor)`: Returns the color that is used as the background of the _current_ day.
-
-_Incomplete. Will be updated shortly._
-
-
+- `int getHourSeparatorStrokeWidth()`: Returns the stroke width of the hour separator lines in pixels.
+- `setHourSeparatorStrokeWidth(int hourSeparatorWidth)`: Sets the stroke width of the hour separator lines in pixels.
+- `int getTodayHeaderTextColor()`: Returns the color of the day header text of the current day.
+- `setTodayHeaderTextColor(int todayHeaderTextColor)`: Sets the color of the day header text of the current day.
+- `int getEventTextSize()`: Returns the text size of the event title in pixels.
+- `setEventTextSize(int eventTextSize)`: Sets the text size of the event title in pixels.
+- `int getEventTextColor()`: Returns the text color of the event title.
+- `setEventTextColor(int eventTextColor)`: Sets the text color of the event title.
+- `int getEventPadding()`: Returns the padding within an event chip in pixels.
+- `setEventPadding(int eventPadding)`: Sets the padding within an event chip in pixels.
+- `int getHeaderColumnBackgroundColor()`: Returns the background color of the vertical time column.
+- `setHeaderColumnBackgroundColor(int headerColumnBackgroundColor)`: Sets the background color of the vertical time column.
+- `int getDefaultEventColor()`: Returns the default color of the event chips.
+- `setDefaultEventColor(int defaultEventColor)`: Sets the default color of the event chips.
+- `int getOverlappingEventGap()`: Returns the gap (in pixels) between events that occur concurrently.
+- `setOverlappingEventGap(int overlappingEventGap)`: Sets the gap (in pixels) between events that occur concurrently.
+- `int getEventCornerRadius()`: Returns the corner radius of event chips.
+- `setEventCornerRadius(int eventCornerRadius)`: Sets the corner radius of event chips.
+- `int getEventMarginVertical()`: Returns the vertical margin (in pixels) between back-to-back events.
+- `setEventMarginVertical(int eventMarginVertical)`: Sets the vertical margin (in pixels) between back-to-back events.
+- `int getEventMarginHorizontal()`: Returns the start and end margin of an event chip.
+- `setEventMarginHorizontal(int eventMarginHorizontal)`: Sets the start and end margin of an event chip.
+- `Calendar getFirstVisibleDay()`: Returns the first visible day in the `WeekView`. 
+- `Calendar getLastVisibleDay()`: Returns the last visible day in the `WeekView`. 
+- `float getXScrollingSpeed()`: Returns the scrolling speed factor for horizontal scrolling.
+- `setXScrollingSpeed(float xScrollingSpeed)`: Sets the scrolling speed factor for horizontal scrolling.
+- `boolean isShowDistinctWeekendColor()`: Returns whether weekends should have a background color different from the normal day background.
+- `setShowDistinctWeekendColor(boolean showDistinctWeekendColor)`: Sets whether weekends should have a background color different from the normal day background.
+- `boolean isShowDistinctPastFutureColor()`: Returns whether past and future days should have two different background colors.
+- `setShowDistinctPastFutureColor(boolean showDistinctPastFutureColor)`: Sets whether past and future days should have two different background colors.
+- `boolean isShowNowLine()`: Returns whether the now line should be displayed. 
+- `setShowNowLine(boolean showNowLine)`: Sets whether the now line should be displayed. 
+- `int getNowLineColor()`: Returns the color of the now line.
+- `setNowLineColor(int nowLineColor)`: Sets the color of the now line.
+- `int getNowLineThickness()`: Returns the stroke width of the now line.
+- `setNowLineThickness(int nowLineThickness)`: Sets the stroke width of the now line.
+- `boolean isShowNowLineDot()`: Returns whether the dot on the left-hand side of the now line is displayed.
+- `setShowNowLineDot(boolean showNowLineDot)`: Sets whether the dot on the left-hand side of the now line is displayed.
+- `int getNowLineDotColor()`: Returns the color of the dot on the left-hand side of the now line.
+- `setNowLineDotColor(int nowLineDotColor)`: Sets the color of the dot on the left-hand side of the now line.
+- `int getNowLineDotRadius()`: Returns the radius of the dot on the left-hand side of the now line.
+- `setNowLineDotRadius(int nowLineDotRadius)`: Sets the radius of the dot on the left-hand side of the now line.
+- `boolean isHorizontalFlingEnabled()`: Returns whether horizontal scrolling is enabled.
+- `setHorizontalFlingEnabled(boolean enabled)`: Sets whether horizontal scrolling is enabled.
+- `boolean isVerticalFlingEnabled()`: Returns whether vertical scrolling is enabled.
+- `setVerticalFlingEnabled(boolean enabled)`: Sets whether vertical scrolling is enabled.
+- `int getAllDayEventHeight()`: Returns the height of all-day events in pixels.
+- `setAllDayEventHeight(int height)`: Sets the height of all-day events in pixels.
+- `int getScrollDuration()`: Returns the scroll duration. This affects the speed at which `WeekView` snaps to the closest day after scrolling horizontally.
+- `setScrollDuration(int scrollDuration)`: Sets the scroll duration.

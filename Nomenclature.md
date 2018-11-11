@@ -1,3 +1,3 @@
 The following annotated image describes the nomenclature used for elements in `WeekView`. 
 
-![](images/nomenclature.png)
+![WeekView nomenclature](https://github.com/thellmund/Android-Week-View/blob/develop/images/nomenclature.png)

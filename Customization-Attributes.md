@@ -124,37 +124,18 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setTimeColumnPadding(int timeColumnPadding)`: Sets the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
 
 ### Time column separator
+- `boolean getShowTimeColumnSeparator()`: Returns whether a vertical line is displayed between the time column and the events area.
+- `setShowTimeColumnSeparator(boolean showTimeColumnSeparator)`: Sets whether a vertical line is displayed between the time column and the events area.
+- `int getTimeColumnSeparatorColor()`: Returns the color used for the time column separator.
+- `setTimeColumnSeparatorColor(int timeColumnSeparatorColor)`: Sets the color used for the time column separator.
+- `int getTimeColumnSeparatorWidth()`: Returns the stroke width of the time column separator.
+- `setTimeColumnSeparatorWidth(int timeColumnSeparatorStrokeWidth)`: Sets the stroke width of the time column separator.
 
-
-
-
-
-
-
-***
-
-
-
-## Code
-
-- `int getHourHeight()`: Returns the current height of one hour in pixels.
-- `setHourHeight(int hourHeight)`: Sets the height of one hour in pixels and refreshes `WeekView`.
-- `int getColumnGap()`: Returns the gap between the events of adjacent days in pixels.
-- `setColumnGap(int columnGap)`: Sets the gap between the events of adjacent days in pixels and refreshes `WeekView`.
-- `boolean isShowFirstDayOfWeekFirst()`: Returns whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. Default is `false`.
-- `setShowFirstDayOfWeekFirst(boolean show)`: Sets whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. 
-- `int getTextSize()`: Returns the text size (in pixels) that is used for displaying the dates in the header row and the time in the time column on the left-hand side.
-- `setTextSize(int textSize)`: Sets the text size (in pixels) that is used for displaying the dates in the header row and the time in the time column on the left-hand side.
-
-
-- `int getDayBackgroundColor()`: Returns the color that is used as the background of a day.
-- `setDayBackgroundColor(int dayBackgroundColor)`: Returns the color that is used as the background of a day.
-- `int getHourSeparatorColor()`: Returns the color that is used for the hour separator lines within each day.
-- `setHourSeparatorColor(int hourSeparatorColor)`: Sets the color that is used for the hour separator lines within each day.
-- `int getTodayBackgroundColor()`: Returns the color that is used as the background of the _current_ day.
-- `setTodayBackgroundColor(int todayBackgroundColor)`: Returns the color that is used as the background of the _current_ day.
-- `int getHourSeparatorStrokeWidth()`: Returns the stroke width of the hour separator lines in pixels.
-- `setHourSeparatorStrokeWidth(int hourSeparatorWidth)`: Sets the stroke width of the hour separator lines in pixels.
+### Event chips
+- `boolean getAllDayEventHeight()`: Returns the height of all-day events, which are displayed in the header row.
+- `setAllDayEventHeight(int height)`: Sets the height (in pixels) of all-day events.
+- `int getEventCornerRadius()`: Returns the corner radius of event chips.
+- `setEventCornerRadius(int eventCornerRadius)`: Sets the corner radius (in pixels) of event chips.
 - `int getEventTextSize()`: Returns the text size of the event title in pixels.
 - `setEventTextSize(int eventTextSize)`: Sets the text size of the event title in pixels.
 - `int getEventTextColor()`: Returns the text color of the event title.
@@ -163,38 +144,71 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setEventPadding(int eventPadding)`: Sets the padding within an event chip in pixels.
 - `int getDefaultEventColor()`: Returns the default color of the event chips.
 - `setDefaultEventColor(int defaultEventColor)`: Sets the default color of the event chips.
+
+### Event margins
+- `int getColumnGap()`: Returns the gap between the events of adjacent days in pixels.
+- `setColumnGap(int columnGap)`: Sets the gap between the events of adjacent days in pixels and refreshes `WeekView`.
 - `int getOverlappingEventGap()`: Returns the gap (in pixels) between events that occur concurrently.
 - `setOverlappingEventGap(int overlappingEventGap)`: Sets the gap (in pixels) between events that occur concurrently.
-- `int getEventCornerRadius()`: Returns the corner radius of event chips.
-- `setEventCornerRadius(int eventCornerRadius)`: Sets the corner radius of event chips.
 - `int getEventMarginVertical()`: Returns the vertical margin (in pixels) between back-to-back events.
 - `setEventMarginVertical(int eventMarginVertical)`: Sets the vertical margin (in pixels) between back-to-back events.
 - `int getEventMarginHorizontal()`: Returns the start and end margin of an event chip.
 - `setEventMarginHorizontal(int eventMarginHorizontal)`: Sets the start and end margin of an event chip.
-- `Calendar getFirstVisibleDay()`: Returns the first visible day in the `WeekView`. 
-- `Calendar getLastVisibleDay()`: Returns the last visible day in the `WeekView`. 
-- `float getXScrollingSpeed()`: Returns the scrolling speed factor for horizontal scrolling.
-- `setXScrollingSpeed(float xScrollingSpeed)`: Sets the scrolling speed factor for horizontal scrolling.
+
+### Colors
+- `int getDayBackgroundColor()`: Returns the color that is used as the background of a day.
+- `setDayBackgroundColor(int dayBackgroundColor)`: Returns the color that is used as the background of a day.
+- `int getTodayBackgroundColor()`: Returns the color that is used as the background of the _current_ day.
+- `setTodayBackgroundColor(int todayBackgroundColor)`: Returns the color that is used as the background of the _current_ day.
 - `boolean isShowDistinctWeekendColor()`: Returns whether weekends should have a background color different from the normal day background.
 - `setShowDistinctWeekendColor(boolean showDistinctWeekendColor)`: Sets whether weekends should have a background color different from the normal day background.
 - `boolean isShowDistinctPastFutureColor()`: Returns whether past and future days should have two different background colors.
 - `setShowDistinctPastFutureColor(boolean showDistinctPastFutureColor)`: Sets whether past and future days should have two different background colors.
+
+### Hour height
+- `int getHourHeight()`: Returns the current height of one hour in pixels.
+- `setHourHeight(int hourHeight)`: Sets the height of one hour in pixels and refreshes `WeekView`.
+
+### Now line
 - `boolean isShowNowLine()`: Returns whether the now line should be displayed. 
 - `setShowNowLine(boolean showNowLine)`: Sets whether the now line should be displayed. 
 - `int getNowLineColor()`: Returns the color of the now line.
 - `setNowLineColor(int nowLineColor)`: Sets the color of the now line.
-- `int getNowLineThickness()`: Returns the stroke width of the now line.
-- `setNowLineThickness(int nowLineThickness)`: Sets the stroke width of the now line.
+- `int getNowLineStrokeWidth()`: Returns the stroke width of the now line.
+- `setNowLineStrokeWidth(int nowLineStrokeWidth)`: Sets the stroke width of the now line.
+
+## Now line dot
 - `boolean isShowNowLineDot()`: Returns whether the dot on the left-hand side of the now line is displayed.
 - `setShowNowLineDot(boolean showNowLineDot)`: Sets whether the dot on the left-hand side of the now line is displayed.
 - `int getNowLineDotColor()`: Returns the color of the dot on the left-hand side of the now line.
 - `setNowLineDotColor(int nowLineDotColor)`: Sets the color of the dot on the left-hand side of the now line.
 - `int getNowLineDotRadius()`: Returns the radius of the dot on the left-hand side of the now line.
 - `setNowLineDotRadius(int nowLineDotRadius)`: Sets the radius of the dot on the left-hand side of the now line.
-- `boolean isHorizontalFlingEnabled()`: Returns whether horizontal scrolling is enabled.
-- `setHorizontalFlingEnabled(boolean enabled)`: Sets whether horizontal scrolling is enabled.
+
+### Hour separators
+- `boolean showHourSeparators()`: Returns whether horizontal hour separator lines should be displayed. 
+- `setShowHourSeparators(boolean showHourSeparators)`: Sets whether hour separators should be displayed. 
+- `int getHourSeparatorColor()`: Returns the color that is used for the hour separator lines within each day.
+- `setHourSeparatorColor(int hourSeparatorColor)`: Sets the color that is used for the hour separator lines within each day.
+- `int getHourSeparatorStrokeWidth()`: Returns the stroke width of the hour separator lines in pixels.
+- `setHourSeparatorStrokeWidth(int hourSeparatorWidth)`: Sets the stroke width of the hour separator lines in pixels.
+
+### Day separators
+- `boolean showDaySeparators()`: Returns whether vertical day separator lines should be displayed. 
+- `setShowDaySeparators(boolean showDaySeparators)`: Sets whether day separators should be displayed. 
+- `int getDaySeparatorColor()`: Returns the color that is used for the day separator lines.
+- `setDaySeparatorColor(int daySeparatorColor)`: Sets the color that is used for the day separator lines.
+- `int getDaySeparatorStrokeWidth()`: Returns the stroke width of the day separator lines in pixels.
+- `setDaySeparatorStrokeWidth(int daySeparatorWidth)`: Sets the stroke width of the day separator lines in pixels.
+
+### Scrolling
+- `float getXScrollingSpeed()`: Returns the scrolling speed factor for horizontal scrolling.
+- `setXScrollingSpeed(float xScrollingSpeed)`: Sets the scrolling speed factor for horizontal scrolling.
 - `boolean isVerticalFlingEnabled()`: Returns whether vertical flinging is enabled.
 - `setVerticalFlingEnabled(boolean enabled)`: Sets whether vertical flinging is enabled.
-
+- `boolean isHorizontalFlingEnabled()`: Returns whether horizontal flinging is enabled.
+- `setHorizontalFlingEnabled(boolean enabled)`: Sets whether horizontal flinging is enabled.
+- `boolean isHorizontalScrollingEnabled()`: Returns whether the user can scroll horizontally at all. 
+- `setHorizontalScrollingEnabled(boolean enabled)`: Sets whether horizontal scrolling is enabled. This can be set to `false` if you want a static calendar view to display a pre-defined time span.
 - `int getScrollDuration()`: Returns the scroll duration. This affects the speed at which `WeekView` snaps to the closest day after scrolling horizontally.
 - `setScrollDuration(int scrollDuration)`: Sets the scroll duration.

@@ -118,10 +118,13 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 ### Time column
 - `int getTimeColumnTextColor()`: Returns the text color that is used for hour text in the time column.
 - `setTimeColumnTextColor(int timeColumnTextColor)`: Sets the color that is used for hour text in the time column.
-- `int getHeaderColumnPadding()`: Returns the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
-- `setHeaderColumnPadding(int headerColumnPadding)`: Sets the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
-- `int getHeaderColumnBackgroundColor()`: Returns the background color of the vertical time column.
-- `setHeaderColumnBackgroundColor(int headerColumnBackgroundColor)`: Sets the background color of the vertical time column.
+- `int getTimeColumnBackgroundColor()`: Returns the background color of the vertical time column.
+- `setTimeColumnBackgroundColor(int timeColumnBackgroundColor)`: Sets the background color of the vertical time column.
+- `int getTimeColumnPadding()`: Returns the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
+- `setTimeColumnPadding(int timeColumnPadding)`: Sets the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
+
+### Time column separator
+
 
 
 

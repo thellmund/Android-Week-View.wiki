@@ -1,10 +1,3 @@
-## Features
-
-* Display single-day or multi-day calendar views in your app
-* Extensive styling customization possible
-* Infinite horizontal scrolling
-* Interactive via event click listeners
-
 ## Getting started
 
 Add the JitPack repository to your project-level `build.gradle` file and the dependency to the app-level `build.gradle` file.

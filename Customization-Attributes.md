@@ -14,13 +14,6 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `headerRowTextSize`: The padding within the header row. Default is 12sp.
 - `todayHeaderTextColor`: The text color of the current day in the days row.
 
-### Header row ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
-- `allDayEventHeight`: All-day events are displayed in a header row at the top. This attributes specifies their height. If not set, these events will be set to the height of their content.
-- `eventCornerRadius`: Defines the corner radius of event chips. Default is 0px.
-- `eventTextSize`: The size of text in the event chip. Default is 12sp.
-- `eventTextColor`: The color of the event title and location in the event chip. Default is black.
-- `eventPadding`: The gap between the event title and the border of its event chip. Default is 8px.
-
 ### Header bottom line ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `showHeaderRowBottomLine`: Defines whether a horizontal line will be displayed below the header row. Default is `false`.
 - `headerRowBottomLineColor`: Defines the color that is used for the horizontal line below the header row.
@@ -38,6 +31,13 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `timeColumnSeparatorStrokeWidth`: The stroke width of the time column separator. Default is 1px.
 
 ### Event chips ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `allDayEventHeight`: All-day events are displayed in a header row at the top. This attributes specifies their height. If not set, these events will be set to the height of their content.
+- `eventCornerRadius`: Defines the corner radius of event chips. Default is 0px.
+- `eventTextSize`: The size of text in the event chip. Default is 12sp.
+- `eventTextColor`: The color of the event title and location in the event chip. Default is black.
+- `eventPadding`: The gap between the event title and the border of its event chip. Default is 8px.
+
+### Event margins ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `columnGap`: The horizontal gap between individual days. Default is 10px.
 - `overlappingEventGap`: The horizontal gap between events that occur concurrently. Default is 0px.
 - `eventMarginVertical`: The vertical gap between back-to-back events. Default is 3px.
@@ -86,24 +86,47 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `scrollDuration`: The duration of automatic scrolling in milliseconds. The value determines how fast `WeekView` scrolls to a particular day. Default is 250ms.
 
 ## Code
+
+### Calendar configuration
+- `int getFirstDayOfWeek()`: Returns the first day of the week as a `Calendar.DAY_OF_WEEK` constant. All possible values can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). Default is [Calendar.MONDAY](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#MONDAY).
+- `setFirstDayOfWeek(int firstDayOfWeek)`: Sets the first day of the week. Supported values for `firstDayOfWeek` can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). 
 - `int getNumberOfVisibleDays()`: Returns the number of days that are currently visible.
 - `setNumberOfVisibleDays(int numberOfVisibleDays)`: Sets the number of visible days and refreshes `WeekView`.
+- `boolean isShowFirstDayOfWeekFirst()`: Returns whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. Default is `false`. This method only takes effect if `WeekView` is set to display more than 6 days at once.
+- `setShowFirstDayOfWeekFirst(boolean show)`: Sets whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. This method only takes effect if `WeekView` is set to display more than 6 days at once.
+
+### Header
+
+- `int getHeaderRowTextColor()`: Returns the text color of day text in the header row.
+- `setHeaderRowTextColor(int headerRowTextColor)`: Returns the text color of day text in the header row.
+- `int getHeaderRowPadding()`: Returns the padding (in pixels) that is used above and below the date text displayed in the header row.
+- `setHeaderRowPadding(int headerRowPadding)`: Sets the padding (in pixels) that is used above and below the date text displayed in the header row.
+- `int getHeaderRowBackgroundColor()`: Returns the color that is used as the background color of the header row.
+- `setHeaderRowBackgroundColor(int headerRowBackgroundColor)`: Sets the color that is used as the background color of the header row.
+
+
+
+
+
+
+
+***
+
+
+
+## Code
+
 - `int getHourHeight()`: Returns the current height of one hour in pixels.
 - `setHourHeight(int hourHeight)`: Sets the height of one hour in pixels and refreshes `WeekView`.
 - `int getColumnGap()`: Returns the gap between the events of adjacent days in pixels.
 - `setColumnGap(int columnGap)`: Sets the gap between the events of adjacent days in pixels and refreshes `WeekView`.
-- `int getFirstDayOfWeek()`: Returns the first day of the week as a `Calendar.DAY_OF_WEEK` constant. All possible values can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). Default is [Calendar.MONDAY](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#MONDAY).
-- `setFirstDayOfWeek(int firstDayOfWeek)`: Sets the first day of the week. Supported values for `firstDayOfWeek` can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). This method only takes effect if `WeekView` is set to display more than 6 days at once.
 - `boolean isShowFirstDayOfWeekFirst()`: Returns whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. Default is `false`.
 - `setShowFirstDayOfWeekFirst(boolean show)`: Sets whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. 
 - `int getTextSize()`: Returns the text size (in pixels) that is used for displaying the dates in the header row and the time in the time column on the left-hand side.
 - `setTextSize(int textSize)`: Sets the text size (in pixels) that is used for displaying the dates in the header row and the time in the time column on the left-hand side.
 - `int getHeaderColumnPadding()`: Returns the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
 - `setHeaderColumnPadding(int headerColumnPadding)`: Sets the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
-- `int getHeaderRowPadding()`: Returns the padding (in pixels) that is used above and below the date text displayed in the header row.
-- `setHeaderRowPadding(int headerRowPadding)`: Sets the padding (in pixels) that is used above and below the date text displayed in the header row.
-- `int getHeaderRowBackgroundColor()`: Returns the color that is used as the background color of the header row.
-- `setHeaderRowBackgroundColor(int headerRowBackgroundColor)`: Sets the color that is used as the background color of the header row.
+
 - `boolean getShowHeaderRowBottomLine()`: Returns whether a horizontal line should be displayed below the header row. Default is `false`.
 - `setShowHeaderRowBottomLine(boolean showHeaderRowBottomLine)`: Sets whether a horizontal line should be displayed below the header row.
 - `int getHeaderRowBottomLineColor()`: Returns the color that is used for the horizontal line below the header row.
@@ -162,7 +185,6 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setHorizontalFlingEnabled(boolean enabled)`: Sets whether horizontal scrolling is enabled.
 - `boolean isVerticalFlingEnabled()`: Returns whether vertical flinging is enabled.
 - `setVerticalFlingEnabled(boolean enabled)`: Sets whether vertical flinging is enabled.
-- `int getAllDayEventHeight()`: Returns the height of all-day events in pixels.
-- `setAllDayEventHeight(int height)`: Sets the height of all-day events in pixels.
+
 - `int getScrollDuration()`: Returns the scroll duration. This affects the speed at which `WeekView` snaps to the closest day after scrolling horizontally.
 - `setScrollDuration(int scrollDuration)`: Sets the scroll duration.

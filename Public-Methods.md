@@ -1,5 +1,6 @@
 The following methods can be called on `WeekView`. 
-
+- `Calendar getFirstVisibleDay()`: Returns the first visible day in the `WeekView`. 
+- `Calendar getLastVisibleDay()`: Returns the last visible day in the `WeekView`. 
 - `goToToday()`: Scrolls to the beginning of the current day.
 - `goToCurrentTime()`: Scrolls to the current time. 
 - `goToDate(Calendar date)`: Scrolls to the specified date.

@@ -2,37 +2,88 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 
 ## XML attributes
 
-- `allDayEventHeight`: All-day events are displayed in a header row at the top. This attributes specifies their height. If not set, these events will be set to the height of their content.
-- `columnGap`: The horizontal gap between individual days.
-- `dayBackgroundColor`: The background color of the current day, e.g. to emphasize it in a multi-day view.
-- `eventMarginVertical`: The vertical gap between back-to-back events.
-- `eventPadding`: The gap between the event title and the border of its event chip. 
-- `eventTextColor`: The color of the event title and location in the event chip.
-- `eventTextSize`: The size of text in the event chip.
-- `firstDayOfWeek`: The first day of the week. Default is Monday.
-- `headerColumnBackground`: The background of the time column which is displayed on the left-hand side.
-- `headerColumnPadding`
-- `headerColumnTextColor`: The color of the hour text in the time column.
-- `headerRowBackgroundColor`: The background color of the header row which runs at the top of `WeekView`.
-- `headerRowPadding`: The padding within the header row.
-- `hourHeight`: The height with with one hour is displayed. Default is 50dp.
-- `hourSeparatorColor`: The color of the horizontal lines that indicate the hours.
-- `hourSeparatorHeight`: The height of the horizontal hour lines.
-- `noOfVisibleDays`: The number of days that are visible. Default is 3.
-- `overlappingEventGap`: The horizontal gap between events that occur concurrently.
-- `textSize`: The text size used for text in the time column and the days row, which contains the currently displayed days.
-- `todayBackgroundColor`: The background color of the current day.
+### Calendar configuration ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `firstDayOfWeek`: The first day of the week. Default is Monday. All possible values can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). 
+- `numberOfVisibleDays`: The number of days that are visible. Default is 3.
+- `showFirstDayOfWeekFirst`: Defines whether, when in week view, the first day of the week (as set via `firstDayOfWeek`) should also be displayed as the first day on the left-hand side. Example: If the current weekday is Wednesday and this option is enabled, the week view will start with the first day of the week, not with the current day. Default is false.
+
+### Header ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `headerRowTextColor`: The text color of the header row.
+- `headerRowBackgroundColor`: The background color of the header row.
+- `headerRowPadding`: The padding within the header row. Default is 10px.
+- `headerRowTextSize`: The padding within the header row. Default is 12sp.
 - `todayHeaderTextColor`: The text color of the current day in the days row.
-- `showDistinctPastFutureColor`: Indicates whether distinct background colors should be used for past and future days. Default is false.
-- `futureBackgroundColor`: The background color to use for future days. Requires `showDistinctPastFutureColor` to be true.
-- `pastBackgroundColor`: The background color to use for past days. Requires `showDistinctPastFutureColor` to be true.
+
+### Header row ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `allDayEventHeight`: All-day events are displayed in a header row at the top. This attributes specifies their height. If not set, these events will be set to the height of their content.
+- `eventCornerRadius`: Defines the corner radius of event chips. Default is 0px.
+- `eventTextSize`: The size of text in the event chip. Default is 12sp.
+- `eventTextColor`: The color of the event title and location in the event chip. Default is black.
+- `eventPadding`: The gap between the event title and the border of its event chip. Default is 8px.
+
+### Header bottom line ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `showHeaderRowBottomLine`: Defines whether a horizontal line will be displayed below the header row. Default is `false`.
+- `headerRowBottomLineColor`: Defines the color that is used for the horizontal line below the header row.
+- `headerRowBottomLineWidth`: Defines the stroke width of the horizontal line below the header row. Default is 1px.
+
+### Time column ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `timeColumnTextColor`: The color of the hour text in the time column.
+- `timeColumnBackground`: The background of the time column which is displayed on the left-hand side.
+- `timeColumnPadding`: The start and end padding of the hour text in the time column.
+- `timeColumnTextSize`: The text size used for text in the time column.
+
+### Time column separator ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `showTimeColumnSeparator`: Defines whether a vertical line is displayed between the time column and the events area. Default is false.
+- `timeColumnSeparatorColor`: The color of the time column separator.
+- `timeColumnSeparatorStrokeWidth`: The stroke width of the time column separator. Default is 1px.
+
+### Event chips ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `columnGap`: The horizontal gap between individual days. Default is 10px.
+- `overlappingEventGap`: The horizontal gap between events that occur concurrently. Default is 0px.
+- `eventMarginVertical`: The vertical gap between back-to-back events. Default is 3px.
+- `singleDayHorizontalMargin`: The start and end margin of events in a single day. This value is only applied in day view. Default is 0px.
+
+### Colors
+- `dayBackgroundColor`: The background color of the current day, e.g. to emphasize it in a multi-day view.
+- `todayBackgroundColor`: The background color of the current day.
 - `showDistinctWeekendColor`: Indicates whether weekends should be marked with a distinct color. Default is false.
-- `futureWeekendBackgroundColor`: The background color of future weekend days. Requires `showDistinctWeekendColor` to be true.
+- `showDistinctPastFutureColor`: Indicates whether distinct background colors should be used for past and future days. Default is false.
+- `pastBackgroundColor`: The background color to use for past days. Requires `showDistinctPastFutureColor` to be true.
+- `futureBackgroundColor`: The background color to use for future days. Requires `showDistinctPastFutureColor` to be true.
 - `pastWeekendBackgroundColor`: The background color of past weekend days. Requires `showDistinctWeekendColor` to be true.
+- `futureWeekendBackgroundColor`: The background color of future weekend days. Requires `showDistinctWeekendColor` to be true.
+
+### Hour height
+- `hourHeight`: The height with which one hour is displayed. Default is 50dp.
+- `minHourHeight`: The minimum height of an hour. This is relevant when the user zooms out. Default is 0dp.
+- `maxHourHeight`: The maximum height of an hour. This is relevant when the user zooms in. Default is 250dp.
+
+### Now line ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `showNowLine`: Indicates whether a horizontal line should be displayed at the current time. Default is false.
-- `nowLineColor`: The color of the now line. 
-- `nowLineThickness`: The height of the now line.
-- `scrollDuration`: The duration of automatic scrolling. The value determines how fast `WeekView` scrolls to a particular day.
+- `nowLineColor`: The color of the now line.
+- `nowLineStrikeWidth`: The stroke width of the now line. Default is 5px.
+
+### Now line dot ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `showNowLineDot`: Indicates whether a dot will be displayed at the start of the now line. Default is false.
+- `nowLineDotColor`: The color of the now line dot.
+- `nowLineDotRadius`: The radius of the now line dot. Default is 16px.
+
+### Hour separators ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `showHourSeparator`: Defines whether horizontal lines should be displayed underneath the event chips to indicate hours. Default is true.
+- `hourSeparatorColor`: The color of the horizontal lines that indicate the hours.
+- `hourSeparatorHeight`: The height of the horizontal hour lines. Default is 2px.
+
+### Day separators ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
+- `showDaySeparator`: Defines whether vertical lines should be displayed to indicate the end of every day. Default is true.
+- `daySeparatorColor`: The color of the vertical day lines.
+- `daySeparatorHeight`: The height of the vertical day lines. Default is 2px.
+
+### Scrolling
+- `xScrollingSpeed`: Defines scrolling speed factor for horizontal scrolling. Default is 1.0.
+- `verticalFlingEnabled`: Defines whether the user can fling vertically. Default is true.
+- `horizontalFlingEnabled`: Defines whether the user can fling horizontally. Default is true.
+- `horizontalScrollingEnabled`: Defines whether the user can scroll horizontally at all. This can be set to `false` if you want a static calendar view to display a pre-defined time span. Default is true.
+- `scrollDuration`: The duration of automatic scrolling in milliseconds. The value determines how fast `WeekView` scrolls to a particular day. Default is 250ms.
 
 ## Code
 - `int getNumberOfVisibleDays()`: Returns the number of days that are currently visible.
@@ -109,8 +160,8 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setNowLineDotRadius(int nowLineDotRadius)`: Sets the radius of the dot on the left-hand side of the now line.
 - `boolean isHorizontalFlingEnabled()`: Returns whether horizontal scrolling is enabled.
 - `setHorizontalFlingEnabled(boolean enabled)`: Sets whether horizontal scrolling is enabled.
-- `boolean isVerticalFlingEnabled()`: Returns whether vertical scrolling is enabled.
-- `setVerticalFlingEnabled(boolean enabled)`: Sets whether vertical scrolling is enabled.
+- `boolean isVerticalFlingEnabled()`: Returns whether vertical flinging is enabled.
+- `setVerticalFlingEnabled(boolean enabled)`: Sets whether vertical flinging is enabled.
 - `int getAllDayEventHeight()`: Returns the height of all-day events in pixels.
 - `setAllDayEventHeight(int height)`: Sets the height of all-day events in pixels.
 - `int getScrollDuration()`: Returns the scroll duration. This affects the speed at which `WeekView` snaps to the closest day after scrolling horizontally.

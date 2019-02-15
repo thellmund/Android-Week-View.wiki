@@ -24,6 +24,9 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `timeColumnBackground`: The background of the time column which is displayed on the left-hand side.
 - `timeColumnPadding`: The start and end padding of the hour text in the time column.
 - `timeColumnTextSize`: The text size used for text in the time column.
+- `showTimeColumnHourSeparator`: Defines whether the horizontal hour separators shown in the calendar view are also displayed in the time column.
+- `showMidnightHour`: Defines whether the timestamp for the midnight hour (12 AM) will be displayed. This is only considered if `showTimeColumnHourSeparator` is also set to `true`.
+- `timeColumnHoursInterval`: Defines the interval in which timestamps will be displayed. For instance, setting it to `2` will only display every second timestamp.
 
 ### Time column separator ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `showTimeColumnSeparator`: Defines whether a vertical line is displayed between the time column and the events area. Default is false.
@@ -31,11 +34,12 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `timeColumnSeparatorStrokeWidth`: The stroke width of the time column separator. Default is 1px.
 
 ### Event chips ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
-- `allDayEventHeight`: All-day events are displayed in a header row at the top. This attributes specifies their height. If not set, these events will be set to the height of their content.
 - `eventCornerRadius`: Defines the corner radius of event chips. Default is 0px.
 - `eventTextSize`: The size of text in the event chip. Default is 12sp.
+- `allDayEventTextSize`: The size of text in all-day event chips. If no value is set, the text size  of normal events is used.
 - `eventTextColor`: The color of the event title and location in the event chip. Default is black.
 - `eventPadding`: The gap between the event title and the border of its event chip. Default is 8px.
+- `defaultEventColor`: The default color to be used for the event chips.
 
 ### Event margins ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `columnGap`: The horizontal gap between individual days. Default is 10px.
@@ -57,9 +61,10 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `hourHeight`: The height with which one hour is displayed. Default is 50dp.
 - `minHourHeight`: The minimum height of an hour. This is relevant when the user zooms out. Default is 0dp.
 - `maxHourHeight`: The maximum height of an hour. This is relevant when the user zooms in. Default is 250dp.
+- `showCompleteDay`: Defines whether the complete day should be displayed in the space available to WeekView. If set, all hours of the day will be displayed.
 
 ### Now line ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
-- `showNowLine`: Indicates whether a horizontal line should be displayed at the current time. Default is false.
+- `showNowLine`: Defines whether a horizontal line should be displayed at the current time. Default is false.
 - `nowLineColor`: The color of the now line.
 - `nowLineStrikeWidth`: The stroke width of the now line. Default is 5px.
 
@@ -83,7 +88,7 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `verticalFlingEnabled`: Defines whether the user can fling vertically. Default is true.
 - `horizontalFlingEnabled`: Defines whether the user can fling horizontally. Default is true.
 - `horizontalScrollingEnabled`: Defines whether the user can scroll horizontally at all. This can be set to `false` if you want a static calendar view to display a pre-defined time span. Default is true.
-- `scrollDuration`: The duration of automatic scrolling in milliseconds. The value determines how fast `WeekView` scrolls to a particular day. Default is 250ms.
+- `scrollDuration`: The duration of automatic scrolling in milliseconds. The value determines how fast `WeekView` scrolls to a particular day. Default is 250ms.x
 
 ## Code
 
@@ -92,8 +97,8 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setFirstDayOfWeek(int firstDayOfWeek)`: Sets the first day of the week. Supported values for `firstDayOfWeek` can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). 
 - `int getNumberOfVisibleDays()`: Returns the number of days that are currently visible.
 - `setNumberOfVisibleDays(int numberOfVisibleDays)`: Sets the number of visible days and refreshes `WeekView`.
-- `boolean isShowFirstDayOfWeekFirst()`: Returns whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. Default is `false`. This method only takes effect if `WeekView` is set to display more than 6 days at once.
-- `setShowFirstDayOfWeekFirst(boolean show)`: Sets whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. This method only takes effect if `WeekView` is set to display more than 6 days at once.
+- `boolean isShowFirstDayOfWeekFirst()`: Returns whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. Default is `false`. This method only takes effect if `WeekView` is set to display 7 or more days at once.
+- `setShowFirstDayOfWeekFirst(boolean show)`: Sets whether the first day of the week will be displayed first when `WeekView` is drawn for the first time. This method only takes effect if `WeekView` is set to display more 7 or more days at once.
 
 ### Header
 - `int getHeaderRowTextColor()`: Returns the text color of day text in the header row.
@@ -106,6 +111,12 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setHeaderRowTextSize(int headerRowTextSize)`: Sets the text size (in pixels) of day text in the header row.
 - `int getTodayHeaderTextColor()`: Returns the color of the day header text of the current day.
 - `setTodayHeaderTextColor(int todayHeaderTextColor)`: Sets the color of the day header text of the current day.
+- `boolean getShowHeaderRowBottomLine()`: Returns whether the a header row bottom line will be displayed.
+- `setShowHeaderRowBottomLine(boolean showHeaderRowBottomLine)`: Sets whether the a header row bottom line will be displayed.
+- `int getHeaderRowBottomLineColor()`: Returns the color of the header row bottom line. 
+- `setHeaderRowBottomLineColor(int headerRowBottomLineColor)`: Sets the color of the header row bottom line.
+- `int getHeaderRowBottomLineWidth()`: Returns the width of the header row bottom line.
+- `setHeaderRowBottomLineWidth(int headerRowBottomLineWidth)`: Sets the width of the header row bottom line.
 
 ### Header bottom line
 - `boolean getShowHeaderRowBottomLine()`: Returns whether a horizontal line should be displayed below the header row. Default is `false`.
@@ -122,6 +133,8 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setTimeColumnBackgroundColor(int timeColumnBackgroundColor)`: Sets the background color of the vertical time column.
 - `int getTimeColumnPadding()`: Returns the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
 - `setTimeColumnPadding(int timeColumnPadding)`: Sets the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
+- `int getTimeColumTextSize()`: Returns the size of text displayed in the time column.
+- `setTimeColumTextSize(int textSize)`: Sets the size of text displayed in the time column.
 
 ### Time column separator
 - `boolean getShowTimeColumnSeparator()`: Returns whether a vertical line is displayed between the time column and the events area.
@@ -132,12 +145,12 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setTimeColumnSeparatorWidth(int timeColumnSeparatorStrokeWidth)`: Sets the stroke width of the time column separator.
 
 ### Event chips
-- `boolean getAllDayEventHeight()`: Returns the height of all-day events, which are displayed in the header row.
-- `setAllDayEventHeight(int height)`: Sets the height (in pixels) of all-day events.
 - `int getEventCornerRadius()`: Returns the corner radius of event chips.
 - `setEventCornerRadius(int eventCornerRadius)`: Sets the corner radius (in pixels) of event chips.
 - `int getEventTextSize()`: Returns the text size of the event title in pixels.
 - `setEventTextSize(int eventTextSize)`: Sets the text size of the event title in pixels.
+- `int getAllDayEventTextSize()`: Returns the text size of the title of all-day events in pixels.
+- `setAllDayEventTextSize(int allDayEventTextSize)`: Sets the text size of the title of all-day events in pixels.
 - `int getEventTextColor()`: Returns the text color of the event title.
 - `setEventTextColor(int eventTextColor)`: Sets the text color of the event title.
 - `int getEventPadding()`: Returns the padding within an event chip in pixels.
@@ -212,3 +225,9 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setHorizontalScrollingEnabled(boolean enabled)`: Sets whether horizontal scrolling is enabled. This can be set to `false` if you want a static calendar view to display a pre-defined time span.
 - `int getScrollDuration()`: Returns the scroll duration. This affects the speed at which `WeekView` snaps to the closest day after scrolling horizontally.
 - `setScrollDuration(int scrollDuration)`: Sets the scroll duration.
+
+### Date range
+- `Calendar getMinDate()`: Returns the minimum date that the calendar will scroll to, or null if no minimum date was set. 
+- `setMinDate(Calendar minDate)`: Sets the minimum date that the calendar will scroll to. If a maximum date is set, the minimum date must be before it.
+- `Calendar getMaxDate()`: Returns the maximum date that the calendar will scroll to, or null if no maximum date was set. 
+- `setMaxDate(Calendar maxDate)`: Sets the maximum date that the calendar will scroll to. If a minimum date is set, the maximum date must be after it.

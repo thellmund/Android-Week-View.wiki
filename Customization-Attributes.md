@@ -88,7 +88,7 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `verticalFlingEnabled`: Defines whether the user can fling vertically. Default is true.
 - `horizontalFlingEnabled`: Defines whether the user can fling horizontally. Default is true.
 - `horizontalScrollingEnabled`: Defines whether the user can scroll horizontally at all. This can be set to `false` if you want a static calendar view to display a pre-defined time span. Default is true.
-- `scrollDuration`: The duration of automatic scrolling in milliseconds. The value determines how fast `WeekView` scrolls to a particular day. Default is 250ms.x
+- `scrollDuration`: The duration of automatic scrolling in milliseconds. The value determines how fast `WeekView` scrolls to a particular day. Default is 250ms.
 
 ## Code
 

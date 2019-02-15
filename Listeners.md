@@ -55,6 +55,5 @@ The following listeners can be set on `WeekView`.
 - Set via `setDateTimeInterpreter(DateTimeInterpreter dateTimeInterpreter)`
 - Get via `DateTimeInterpreter getDateTimeInterpreter()`
 - Methods:
-  - `String interpretShortDate(Calendar date)`: Provides the current date and expects a `String` of the formatted short date. This method is called if `WeekView` displays 7 or more days.
   - `String interpretDate(Calendar date)`: Provides the current date and expects a `String` of the formatted date.
   - `String interpretTime(int hour)`: Provides the current hour and expects a `String` of the formatted current hour.

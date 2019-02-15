@@ -6,3 +6,7 @@ The following methods can be called on `WeekView`.
 - `goToDate(Calendar date)`: Scrolls to the specified date.
 - `notifyDataSetChanged()`: Notifies `WeekView` that the list of events has been updated. `WeekView` will refresh and load the new events via its associated `WeekViewLoader`.
 - `goToHour(int hour)`: Scrolls to the specified hour on the currently displayed date
+- `Calendar getMinDate()`: Returns the minimum date that the calendar will scroll to, or null if no minimum date was set. 
+- `setMinDate(Calendar minDate)`: Sets the minimum date that the calendar will scroll to. If a maximum date is set, the minimum date must be before it.
+- `Calendar getMaxDate()`: Returns the maximum date that the calendar will scroll to, or null if no maximum date was set. 
+- `setMaxDate(Calendar maxDate)`: Sets the maximum date that the calendar will scroll to. If a minimum date is set, the maximum date must be after it.

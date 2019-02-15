@@ -135,6 +135,12 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setTimeColumnPadding(int timeColumnPadding)`: Sets the padding (in pixels) that is used before and after the time text displayed in the time column on the left-hand side.
 - `int getTimeColumTextSize()`: Returns the size of text displayed in the time column.
 - `setTimeColumTextSize(int textSize)`: Sets the size of text displayed in the time column.
+- `boolean isShowMidnightHour()`: Returns whether the midnight hour (12 AM) is being displayed in the time column.
+- `setShowMidnightHour(boolean showMidnightHour)`: Sets whether the midnight hour (12 AM) is being displayed in the time column.
+- `boolean showTimeColumnHourSeparator()`: Returns whether hour separators are being displayed in the time column.
+- `setShowTimeColumnHourSeparator(boolean show)`: Sets whether hour separators are being displayed in the time column.
+- `int getTimeColumnHoursInterval()`: Returns the interval in which timestamps are displayed in the time column.
+- `setTimeColumnHoursInterval(int interval)`: Sets the interval in which timestamps are displayed in the time column.
 
 ### Time column separator
 - `boolean getShowTimeColumnSeparator()`: Returns whether a vertical line is displayed between the time column and the events area.
@@ -181,6 +187,12 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 ### Hour height
 - `int getHourHeight()`: Returns the current height of one hour in pixels.
 - `setHourHeight(int hourHeight)`: Sets the height of one hour in pixels and refreshes `WeekView`.
+- `int getMinHourHeight()`: Returns the minimum hour height in pixels.
+- `setMinHourHeight(int minHourHeight)`: Sets the minimum hour height in pixels and refreshes `WeekView`.
+- `int getMaxHourHeight()`: Returns the maximum hour height in pixels.
+- `setMaxHourHeight(int maxHourHeight)`: Sets the maximum hour height in pixels and refreshes `WeekView`.
+- `boolean isShowCompleteDay()`: Returns whether the complete day (that is: all of the day’s hours) is being displayed.
+- `setShowCompleteDay(boolean showCompleteDay)`: Sets whether the complete day is being displayed.
 
 ### Now line
 - `boolean isShowNowLine()`: Returns whether the now line should be displayed. 

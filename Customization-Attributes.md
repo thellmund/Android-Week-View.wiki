@@ -21,7 +21,7 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 
 ### Time column ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `timeColumnTextColor`: The color of the hour text in the time column.
-- `timeColumnBackground`: The background of the time column which is displayed on the left-hand side.
+- `timeColumnBackgroundColor`: The background of the time column which is displayed on the left-hand side.
 - `timeColumnPadding`: The start and end padding of the hour text in the time column.
 - `timeColumnTextSize`: The text size used for text in the time column.
 - `showTimeColumnHourSeparator`: Defines whether the horizontal hour separators shown in the calendar view are also displayed in the time column.

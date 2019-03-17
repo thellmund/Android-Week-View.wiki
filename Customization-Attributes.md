@@ -6,6 +6,7 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `firstDayOfWeek`: The first day of the week. Default is Monday. All possible values can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). 
 - `numberOfVisibleDays`: The number of days that are visible. Default is 3.
 - `showFirstDayOfWeekFirst`: Defines whether, when in week view, the first day of the week (as set via `firstDayOfWeek`) should also be displayed as the first day on the left-hand side. Example: If the current weekday is Wednesday and this option is enabled, the week view will start with the first day of the week, not with the current day. Default is false.
+- `showCurrentTimeFirst`: Defines whether `WeekView` will automatically scroll to the current time when it is first displayed. Default is false.
 
 ### Header ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `headerRowTextColor`: The text color of the header row.
@@ -13,6 +14,7 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `headerRowPadding`: The padding within the header row. Default is 10px.
 - `headerRowTextSize`: The padding within the header row. Default is 12sp.
 - `todayHeaderTextColor`: The text color of the current day in the days row.
+- `singleLineHeader`: Defines whether the date header can span multiple lines. Default is true.
 
 ### Header bottom line ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `showHeaderRowBottomLine`: Defines whether a horizontal line will be displayed below the header row. Default is `false`.
@@ -32,6 +34,10 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `showTimeColumnSeparator`: Defines whether a vertical line is displayed between the time column and the events area. Default is false.
 - `timeColumnSeparatorColor`: The color of the time column separator.
 - `timeColumnSeparatorStrokeWidth`: The stroke width of the time column separator. Default is 1px.
+
+### Time range
+- `minHour`: Defines the minimum hour that is displayed for each day. The value must be larger or equal to 0, and smaller than `maxHour`. 
+- `maxHour`: Defines the maximum hour that is displayed for each day. The value must be smaller or equal to 24, and larger than `minHour`. 
 
 ### Event chips ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `eventCornerRadius`: Defines the corner radius of event chips. Default is 0px.
@@ -149,6 +155,12 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 - `setTimeColumnSeparatorColor(int timeColumnSeparatorColor)`: Sets the color used for the time column separator.
 - `int getTimeColumnSeparatorWidth()`: Returns the stroke width of the time column separator.
 - `setTimeColumnSeparatorWidth(int timeColumnSeparatorStrokeWidth)`: Sets the stroke width of the time column separator.
+
+### Time range
+- `int getMinHour()`: Returns the minimum hour that is displayed for each day.
+- `void setMinHour(int hour)`: Sets the minimum hour that is displayed for each day.
+- `int getMaxHour()`: Returns the maximum hour that is displayed for each day.
+- `void setMaxHour(int hour)`: Sets the maximum hour that is displayed for each day.
 
 ### Event chips
 - `int getEventCornerRadius()`: Returns the corner radius of event chips.

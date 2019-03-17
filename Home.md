@@ -31,11 +31,11 @@ You need to add a `WeekView` in your XML layout file. You can find a list of all
     app:headerColumnTextColor="@color/light_blue"
     app:headerRowPadding="12dp"
     app:columnGap="8dp"
-    app:noOfVisibleDays="3"
+    app:numberOfVisibleDays="3"
     app:headerRowBackgroundColor="@color/light_gray"
     app:dayBackgroundColor="@color/white"
     app:todayBackgroundColor="@color/light_blue"
-    app:headerColumnBackground="@color/white"/>
+    app:headerColumnBackground="@color/white" />
 ```
 
 Next, you need to prepare the class of objects that you want to display in `WeekView`. Consider that you’re fetching a list of `CalendarItem`s from a database. This class needs to implement `WeekViewDisplayable`, which describes elements that can be displayed in `WeekView`. For `WeekView` to work correctly, you need to pass the original class to `WeekViewDisplayable` as the generic class. The final result will look like this: 
@@ -80,7 +80,7 @@ weekView.setOnEventClickListener(new EventClickListener<CalendarItem>() {
 
 // WeekView has infinite horizontal scrolling. Therefore, you need to provide the events 
 // of a month whenever that the currently displayed month changes.
-weekView.setMonthChangeListener(new MonthLoader.MonthChangeListener<CalendarItem>() {
+weekView.setMonthChangeListener(new MonthChangeListener<CalendarItem>() {
     @Override
     public List<WeekViewDisplayable<CalendarItem>> onMonthChange(Calendar startDate, Calendar endDate) {
         return mDatabase.getCalendarItemsInRange(startDate, endDate);

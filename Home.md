@@ -5,7 +5,7 @@ Add the JitPack repository to your project-level `build.gradle` file and the dep
 // build.gradle (project-level)
 allprojects {
  repositories {
-  ...
+  // ...
   maven { url 'https://jitpack.io' }
  }
 }

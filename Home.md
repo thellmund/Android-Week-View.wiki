@@ -39,7 +39,7 @@ You need to add a `WeekView` in your XML layout file. You can find a list of all
     app:todayBackgroundColor="@color/light_blue"/>
 ```
 
-Next, you need to prepare the class of objects that you want to display in `WeekView`. Consider that you’re fetching a list of `Event`s from a database. This class needs to implement `WeekViewDisplayable`, which describes elements that can be displayed in `WeekView`. For `WeekView` to work correctly, you need to pass the original class to `WeekViewDisplayable` as the generic class. The final result will look like this: 
+Next, you need to prepare the class of objects that you want to display in `WeekView`. Imagine you’re fetching a list of `Event`s from a database. This class needs to implement `WeekViewDisplayable`, which describes elements that can be displayed in `WeekView`. For `WeekView` to work correctly, you need to pass the original class to `WeekViewDisplayable` as the generic class. The final result will look like this: 
 
 ```kotlin
 class Event(

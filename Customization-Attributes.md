@@ -5,6 +5,7 @@ Many aspects of `WeekView` and the individual event chips can be customized – 
 ### Calendar configuration ([what is that?](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature))
 - `firstDayOfWeek`: The first day of the week. Default is Monday. All possible values can be found [here](https://docs.oracle.com/javase/7/docs/api/java/util/Calendar.html#DAY_OF_WEEK). 
 - `numberOfVisibleDays`: The number of days that are visible. Default is 3.
+- `restoreNumberOfVisibleDays`: Defines whether `WeekView` should restore the number of visible days on configuration changes. This is useful if you allow the user to switch between different views in portrait mode, but always display a 7-day view in landscape mode. Default is true.
 - `showFirstDayOfWeekFirst`: Defines whether, when in week view, the first day of the week (as set via `firstDayOfWeek`) should also be displayed as the first day on the left-hand side. Example: If the current weekday is Wednesday and this option is enabled, the week view will start with the first day of the week, not with the current day. Default is false.
 - `showCurrentTimeFirst`: Defines whether `WeekView` will automatically scroll to the current time when it is first displayed. Default is false.
 

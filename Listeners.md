@@ -1,59 +1,64 @@
 The following listeners can be set on `WeekView`. 
 
+---
+
 ## Event click listeners
 
+### OnEventClickListener
+`onEventClick(data: T, eventRect: RectF)`: Returns the data `T` of the `WeekViewDisplayable<T>` which the user has tapped and the `RectF` that marks its current position on the screen.
+  
 ### EventClickListener
-- Set via `setOnEventClickListener(EventClickListener<T> listener)`
-- Get via `EventClickListener getEventClickListener()`
-- Methods:
-  - `onEventClick(T data, RectF eventRect)`: Returns the `WeekViewDisplayable` which the user has tapped and the `RectF` that marks its current position on the screen.
+Deprecated. Use `OnEventClickListener`.
+
+### OnEventLongClickListener
+`onEventLongPress(data: T, eventRect: RectF)`: Returns the `WeekViewDisplayable` which the user has long-pressed and the `RectF` that marks its current position on the screen.
 
 ### EventLongPressListener
-- Set via `setEventLongPressListener(EventLongPressListener<T> listener)`
-- Get via `EventLongPressListener getEventLongPressListener()`
-- Methods:
-  - `onEventLongPress(T data, RectF eventRect)`: Returns the `WeekViewDisplayable` which the user has long-pressed and the `RectF` that marks its current position on the screen.
+Deprecated. Use `OnEventLongClickListener`.
+
+### OnEmptyViewClickListener
+`onEmptyViewClicked(time: Calendar)`: Returns the `Calendar` time associated with the position at which the user has tapped the screen.
 
 ### EmptyViewClickListener
-- Set via `setEmptyViewClickListener(EmptyViewClickListener listener)`
-- Get via `EmptyViewClickListener getEmptyViewClickListener()`
-- Methods:
-  - `onEmptyViewClicked(Calendar time)`: Returns the `Calendar` time associated with the position at which the user has tapped the screen.
+Deprecated. Use `OnEmptyViewClickListener`.
+
+### OnEmptyViewLongClickListener
+`onEmptyViewLongPress(time: Calendar)`: Returns the `Calendar` time associated with the position at which the user has long-pressed the screen.
 
 ### EmptyViewLongPressListener
-- Set via `setEmptyViewLongPressListener(EmptyViewLongPressListener listener)`
-- Get via `EmptyViewLongPressListener getEmptyViewLongPressListener()`
-- Methods:
-  - `onEmptyViewLongPress(Calendar time)`: Returns the `Calendar` time associated with the position at which the user has long-pressed the screen.
+Deprecated. Use `OnEmptyViewLongClickListener`.
+
+---
 
 ## Data loading callbacks
 
-### MonthLoader.MonthChangeListener
-- Set via `setMonthChangeListener(MonthLoader.MonthChangeListener<T> listener)`
-- Get via `MonthLoader.MonthChangeListener getMonthChangeListener()`
-- Methods:
-  - `List<WeekViewDisplayable<T>> onMonthChange(Calendar startDate, Calendar endDate)`: Provides the `startDate` and `endDate` of the month for which events are to be loaded. Expects a list of `WeekViewDisplayable<T>` as the result.
+### OnLoadMoreListener
+`onLoadMore(startDate: Calendar, endDate: Calendar)`: Provides the `startDate` and `endDate` of the month for which events are to be loaded. 
+
+### OnMonthChangeListener
+`onMonthChange(startDate: Calendar, endDate: Calendar): List<WeekViewDisplayable<T>>`: Provides the `startDate` and `endDate` of the month for which events are to be loaded. Expects a list of `WeekViewDisplayable<T>` as the result.
+
+### MonthChangeListener
+Deprecated. Use `OnMonthChangeListener`.
 
 ### WeekViewLoader
-- Set via `setWeekViewLoader(WeekViewLoader<T> weekViewLoader)`
-- Get via `WeekViewLoader<T> getWeekViewLoader()`
-- Methods:
-  - `double toWeekViewPeriodIndex(Calendar date)`: Converts a date into a period index that indicates when you want to load new data. Dates that are later in time should have a greater return value.
-  - `List<WeekViewDisplayable<T>> onLoad(int periodIndex)`: Loads events for the provided `periodIndex`. Expects a list of `WeekViewDisplayable<T>` as the result.
+Deprecated. Use `MonthLoader` or submit events directly via `WeekView.submit(List<WeekViewDisplayable<>>)`.
+
+---
 
 ## Scrolling
 
 ### ScrollListener
-- Set via `setScrollListener(ScrollListener scrollListener)`
-- Get via `ScrollListener getScrollListener()`
-- Methods:
-  - `onFirstVisibleDayChanged(Calendar newFirstVisibleDay, Calendar oldFirstVisibleDay)`: Called when the first visible day in `WeekView` has changed. Provides both the old and the new first visible day.
+`onFirstVisibleDateChanged(date: Calendar)`: Called when the first visible date in `WeekView` has changed. 
+
+### OnRangeChangedListener
+`onRangeChanged(firstVisibleDate: Calendar, lastVisibleDate: Calendar)`: Called when the range of visible dates in `WeekView` has changed.
+
+---
 
 ## Date formatting
 
 ### DateTimeInterpreter
-- Set via `setDateTimeInterpreter(DateTimeInterpreter dateTimeInterpreter)`
-- Get via `DateTimeInterpreter getDateTimeInterpreter()`
-- Methods:
-  - `String interpretDate(Calendar date)`: Provides the current date and expects a `String` of the formatted date.
-  - `String interpretTime(int hour)`: Provides the current hour and expects a `String` of the formatted current hour.
+`interpretDate(date: Calendar): String`: Provides the current date and expects a `String` of the formatted date.<br>
+`interpretTime(hour: Int): String`: Provides the current hour and expects a `String` of the formatted current hour.<br>
+`onSetNumberOfDays(days: Int)`: Called when the number of displayed days has changed. Can be used to change the format used for formatting dates.

@@ -26,27 +26,27 @@ Returns the number of days currently displayed in `WeekView`.
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether the first day of the week should be displayed at the start position when `WeekView` is rendered for the first time.
 
-#### `showHeaderRowBottomLine: Boolean`
+#### `showHeaderBottomLine: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a horizontal line should be displayed at the bottom of the header row.
 
-#### `headerRowBottomLineColor: Int`
+#### `headerBottomLineColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the color of the horizontal line at the bottom of the header row.
 
-#### `headerRowBottomLineWidth: Int`
+#### `headerBottomLineWidth: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the stroke width of the horizontal line at the bottom of the header row.
 
-#### `showHeaderRowBottomShadow: Boolean`
+#### `showHeaderBottomShadow: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a shadow should be displayed at the bottom of the header row.
 
-#### `headerRowBottomShadowColor: Int`
+#### `headerBottomShadowColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the color of the shadow at the bottom of the header row.
 
-#### `headerRowBottomShadowRadius: Int`
+#### `headerBottomShadowRadius: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the radius of the shadow at the bottom of the header row.
 
@@ -106,15 +106,15 @@ Returns the color of the time column separator.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the stroke width of the time column separator.
 
-#### `headerRowPadding: Int`
+#### `headerPadding: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the vertical header row padding.
 
-#### `headerRowBackgroundColor: Int`
+#### `headerBackgroundColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the header row background color.
 
-#### `headerRowTextColor: Int`
+#### `headerTextColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the text color used for all date labels except today.
 
@@ -122,7 +122,11 @@ Returns the text color used for all date labels except today.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the text color used for today's date label.
 
-#### `headerRowTextSize: Int`
+#### `weekendHeaderTextColor: Int`
+###### ℹ️ This attribute can also be set in XML.
+Returns the text color used for weekend date labels.
+
+#### `headerTextSize: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the text size of all date labels.
 

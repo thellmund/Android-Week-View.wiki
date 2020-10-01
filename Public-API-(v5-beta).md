@@ -6,6 +6,10 @@ Sections
 
 ### Properties
 
+#### `arrangeAllDayEventsVertically: Boolean`
+###### ℹ️ This attribute can also be set in XML.
+Returns whether all-day events are arranged vertically. If false, all-day events are shown in a horizontal arrangement, occupying only a single row.
+
 #### `firstVisibleDate: Calendar`
 Returns the first visible date in `WeekView`.
 

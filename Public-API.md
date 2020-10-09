@@ -2,52 +2,51 @@
 
 ### Properties
 
-#### `firstDayOfWeek: Int`
-###### ℹ️ This attribute can also be set in XML.
-Returns the first day of the week. Possible values are `java.util.Calendar.SUNDAY`, `java.util.Calendar.MONDAY`, `java.util.Calendar.TUESDAY`, `java.util.Calendar.WEDNESDAY`, `java.util.Calendar.THURSDAY`, `java.util.Calendar.FRIDAY`, `java.util.Calendar.SATURDAY`.
-
-#### `firstVisibleDate: Calendar?`
+#### `firstVisibleDate: Calendar`
 Returns the first visible date in `WeekView`.
 
 #### `firstVisibleHour: Double`
 Returns the first hour that is visible on the screen.
 
-#### `lastVisibleDate: Calendar?`
+#### `lastVisibleDate: Calendar`
 Returns the last visible date in `WeekView`.
 
 #### `typeface: Typeface`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the typeface used for events, time labels and date labels.
 
+#### `adapter: Adapter<T>?`
+Returns the previously set `WeekView.Adapter<T>`, or `null` if none was set.
+
 #### `numberOfVisibleDays: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the number of days currently displayed in `WeekView`.
 
-#### `isShowFirstDayOfWeekFirst: Boolean`
+#### `showFirstDayOfWeekFirst: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether the first day of the week should be displayed at the start position when `WeekView` is rendered for the first time.
 
-#### `isShowHeaderRowBottomLine: Boolean`
+#### `showHeaderBottomLine: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a horizontal line should be displayed at the bottom of the header row.
 
-#### `headerRowBottomLineColor: Int`
+#### `headerBottomLineColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the color of the horizontal line at the bottom of the header row.
 
-#### `headerRowBottomLineWidth: Int`
+#### `headerBottomLineWidth: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the stroke width of the horizontal line at the bottom of the header row.
 
-#### `showHeaderRowBottomShadow: Boolean`
+#### `showHeaderBottomShadow: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a shadow should be displayed at the bottom of the header row.
 
-#### `headerRowBottomShadowColor: Int`
+#### `headerBottomShadowColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the color of the shadow at the bottom of the header row.
 
-#### `headerRowBottomShadowRadius: Int`
+#### `headerBottomShadowRadius: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the radius of the shadow at the bottom of the header row.
 
@@ -87,11 +86,7 @@ Returns the background color of the time column.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the text size of the labels in the time column.
 
-#### `isShowMidnightHour: Boolean`
-###### ℹ️ This attribute can also be set in XML.
-Returns whether the label for the midnight hour is displayed in the time column. This setting is only considered if `isShowTimeColumnHourSeparator` is set to `true`.
-
-#### `isShowTimeColumnHourSeparators: Boolean`
+#### `showTimeColumnHourSeparators: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a horizontal line is displayed for each hour in the time column.
 
@@ -99,7 +94,7 @@ Returns whether a horizontal line is displayed for each hour in the time column.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the interval in which time labels are displayed in the time column.
 
-#### `isShowTimeColumnSeparator: Boolean`
+#### `showTimeColumnSeparator: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a vertical line is displayed between the time column and the calendar grid.
 
@@ -111,15 +106,15 @@ Returns the color of the time column separator.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the stroke width of the time column separator.
 
-#### `headerRowPadding: Int`
+#### `headerPadding: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the vertical header row padding.
 
-#### `headerRowBackgroundColor: Int`
+#### `headerBackgroundColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the header row background color.
 
-#### `headerRowTextColor: Int`
+#### `headerTextColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the text color used for all date labels except today.
 
@@ -127,7 +122,7 @@ Returns the text color used for all date labels except today.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the text color used for today's date label.
 
-#### `headerRowTextSize: Int`
+#### `headerTextSize: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the text size of all date labels.
 
@@ -175,7 +170,7 @@ Returns the horizontal gap between overlapping event chips.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the vertical margin between the event chips of consecutive events.
 
-#### `eventMarginHorizontal: Int`
+#### `singleDayHorizontalPadding: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the horizontal padding used in single-day view.
 
@@ -186,14 +181,6 @@ Returns the background color of a day.
 #### `todayBackgroundColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the background color of the current date.
-
-#### `isShowDistinctWeekendColor: Boolean`
-###### ℹ️ This attribute can also be set in XML.
-Returns whether weekends should have a background color different from `dayBackgroundColor`. The weekend background colors can be defined by `pastWeekendBackgroundColor` and `futureWeekendBackgroundColor`.
-
-#### `isShowDistinctPastFutureColor: Boolean`
-###### ℹ️ This attribute can also be set in XML.
-Returns whether past and future days should have background colors different from `dayBackgroundColor`. The past and future day colors can be defined by `pastBackgroundColor` and `futureBackgroundColor`.
 
 #### `pastBackgroundColor: Int`
 ###### ℹ️ This attribute can also be set in XML.
@@ -211,23 +198,23 @@ Returns the background color for future dates. If not explicitly set, `WeekView`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the background color for future weekend dates. If not explicitly set, `WeekView` will use `futureBackgroundColor`.
 
-#### `hourHeight: Float`
+#### `hourHeight: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the current height of an hour.
 
-#### `minHourHeight: Float`
+#### `minHourHeight: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the minimum height of an hour. This limits how far a user can zoom out.
 
-#### `maxHourHeight: Float`
+#### `maxHourHeight: Int`
 ###### ℹ️ This attribute can also be set in XML.
 Returns the maximum height of an hour. This limits how far a user can zoom in.
 
-#### `isShowCompleteDay: Boolean`
+#### `showCompleteDay: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether the complete day should be shown. If `true`, `hourHeight` automatically adjusts to make sure all hours between `minHour` and `maxHour` are displayed.
 
-#### `isShowNowLine: Boolean`
+#### `showNowLine: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a horizontal line should be displayed at the current time.
 
@@ -239,7 +226,7 @@ Returns the color of the horizontal now line.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the stroke width of the horizontal now line.
 
-#### `isShowNowLineDot: Boolean`
+#### `showNowLineDot: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether a dot at the start of the now line is displayed. The dot is only displayed if `showNowLine` is set to `true`.
 
@@ -251,7 +238,7 @@ Returns the color of the dot at the start of the now line.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the radius of the dot at the start of the now line.
 
-#### `isShowHourSeparators: Boolean`
+#### `showHourSeparators: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether horizontal lines are displayed as separators between hours.
 
@@ -263,7 +250,7 @@ Returns the stroke color of the hour separators.
 ###### ℹ️ This attribute can also be set in XML.
 Returns the stroke width of the hour separators.
 
-#### `isShowDaySeparators: Boolean`
+#### `showDaySeparators: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether vertical lines are displayed as separators between dates.
 
@@ -291,52 +278,9 @@ Returns the minimum hour that `WeekView` will display. Hours before this time wi
 ###### ℹ️ This attribute can also be set in XML.
 Returns the maximum hour that `WeekView` will display. Hours after this time will not be shown.
 
-#### `xScrollingSpeed: Float`
-###### ℹ️ This attribute can also be set in XML.
-Returns the scrolling speed factor in horizontal direction.
-
-#### `isHorizontalFlingEnabled: Boolean`
-###### ℹ️ This attribute can also be set in XML.
-Returns whether `WeekView` can fling horizontally.
-
-#### `isVerticalFlingEnabled: Boolean`
-###### ℹ️ This attribute can also be set in XML.
-Returns whether `WeekView` can fling vertically.
-
-#### `scrollDuration: Int`
-###### ℹ️ This attribute can also be set in XML.
-Returns the duration in milliseconds that `WeekView` uses when scrolling to a specified date.
-
 #### `isHorizontalScrollingEnabled: Boolean`
 ###### ℹ️ This attribute can also be set in XML.
 Returns whether `WeekView` can scroll horizontally. If `false`, `WeekView` can still scroll vertically.
-
-#### `onEventClickListener: OnEventClickListener<T>?`
-Returns the previously set `OnEventClickListener<T>`, or `null` if none was set.
-
-#### `onEventLongClickListener: OnEventLongClickListener<T>?`
-Returns the previously set `OnEventLongClickListener<T>`, or `null` if none was set.
-
-#### `onEmptyViewClickListener: OnEmptyViewClickListener<T>?`
-Returns the previously set `OnEmptyViewClickListener<T>`, or `null` if none was set.
-
-#### `onEventLongClickListener: OnEmptyViewLongClickListener<T>?`
-Returns the previously set `OnEmptyViewLongClickListener<T>`, or `null` if none was set.
-
-#### `onMonthChangeListener: OnMonthChangeListener<T>?`
-Returns the previously set `OnMonthChangeListener<T>`, or `null` if none was set.
-
-#### `onLoadMoreListener: OnLoadMoreListener?`
-Returns the previously set `OnLoadMoreListener`, or `null` if none was set.
-
-#### `scrollListener: ScrollListener?`
-Returns the previously set `ScrollListener`, or `null` if none was set.
-
-#### `onRangeChangeListener: OnRangeChangeListener?`
-Returns the previously set `OnRangeChangeListener`, or `null` if none was set.
-
-#### `dateTimeInterpreter: DateTimeInterpreter`
-Returns the previously set `DateTimeInterpreter`, or a default interpreter if none was set.
 
 ### Methods
 
@@ -352,64 +296,69 @@ Scrolls to the specified date.
 #### `goToHour(hour: Int)`
 Scrolls to the specified hour.
 
-#### `submit(items: List<WeekViewDisplayable<T>>)`
-Submits a list of `WeekViewDisplayable`s to `WeekView`. If the new events fall into the currently displayed date range, this method will alsoM redraw `WeekView`.
+#### `setDateFormatter(formatter: DateFormatter)`
+Sets the provided `DateFormatter` as the current date formatter. `DateFormatter` is of type `(Calendar) -> String`.
 
-#### `notifyDataSetChanged()`
-Notifies `WeekView` that the list of events has been updated. `WeekView` will refresh and load the new events via its associated `EventsLoader`.
+#### `setTimeFormatter(formatter: TimeFormatter)`
+Sets the provided `TimeFormatter` as the current time formatter. `TimeFormatter` is of type `(Int) -> String`.
 
-### Listeners
+### Adapters
 
-### OnEventClickListener
-- `onEventClick(data: T, eventRect: RectF)`: Returns the data `T` of the `WeekViewDisplayable<T>` which the user has tapped and the `RectF` that marks its current position on the screen.
+#### `WeekView.SimpleAdapter<T>`
+- `onEventClick(data: T)`: Returns the data of the `WeekViewEvent` that the user clicked on.
+- `onEventClick(data: T, bounds: RectF)`: Returns the data of the `WeekViewEvent` that the user clicked on as well as the bounds of the `EventChip` in which it is displayed.
+- `onEventLongClick(data: T)`: Returns the data of the `WeekViewEvent` that the user long-clicked on.
+- `onEventLongClick(data: T, bounds: RectF)`: Returns the data of the `WeekViewEvent` that the user long-clicked on as well as the bounds of the [EventChip] in which it is displayed.
+- `onEmptyViewClick(time: Calendar)`: Returns the date and time of the location that the user clicked on.
+- `onEmptyViewLongClick(time: Calendar)`: Returns the date and time of the location that the user long-clicked on.
+- `submit(events: List<WeekViewDisplayable<T>>)`: Submits a new list of `WeekViewDisplayable` elements to the adapter. Previously submitted events are replaced completely.
+- `onRangeChanged(firstVisibleDate: Calendar, lastVisibleDate: Calendar)`: Called whenever the range of dates visible in `WeekView` changes.
 
-### OnEventLongClickListener
-- `onEventLongClick(data: T, eventRect: RectF)`: Returns the `WeekViewDisplayable` which the user has long-pressed and the `RectF` that marks its current position on the screen.
-
-### OnEmptyViewClickListener
-- `onEmptyViewClicked(time: Calendar)`: Returns the `Calendar` time associated with the position at which the user has tapped the screen.
-
-### OnEmptyViewLongClickListener
-- `onEmptyViewLongClick(time: Calendar)`: Returns the `Calendar` time associated with the position at which the user has long-pressed the screen.
-
-### OnLoadMoreListener
-- `onLoadMore(startDate: Calendar, endDate: Calendar)`: Provides the `startDate` and `endDate` of the month for which events are to be loaded. 
-
-### OnMonthChangeListener
-- `onMonthChange(startDate: Calendar, endDate: Calendar): List<WeekViewDisplayable<T>>`: Provides the `startDate` and `endDate` of the month for which events are to be loaded. Expects a list of `WeekViewDisplayable<T>` as the result.
-
-### ScrollListener
-- `onFirstVisibleDateChanged(date: Calendar)`: Called when the first visible date in `WeekView` has changed. 
-
-### OnRangeChangedListener
-- `onRangeChanged(firstVisibleDate: Calendar, lastVisibleDate: Calendar)`: Called when the range of visible dates in `WeekView` has changed.
-
-### DateTimeInterpreter
-- `interpretDate(date: Calendar): String`: Provides the current date and expects a `String` of the formatted date.
-- `interpretTime(hour: Int): String`: Provides the current hour and expects a `String` of the formatted current hour.
-- `onSetNumberOfDays(days: Int)`: Called when the number of displayed days has changed. Can be used to change the format used for formatting dates.
+#### `WeekView.PagingAdapter<T>`
+- `onEventClick(data: T)`: Returns the data of the `WeekViewEvent` that the user clicked on.
+- `onEventClick(data: T, bounds: RectF)`: Returns the data of the `WeekViewEvent` that the user clicked on as well as the bounds of the `EventChip` in which it is displayed.
+- `onEventLongClick(data: T)`: Returns the data of the `WeekViewEvent` that the user long-clicked on.
+- `onEventLongClick(data: T, bounds: RectF)`: Returns the data of the `WeekViewEvent` that the user long-clicked on as well as the bounds of the [EventChip] in which it is displayed.
+- `onEmptyViewClick(time: Calendar)`: Returns the date and time of the location that the user clicked on.
+- `onEmptyViewLongClick(time: Calendar)`: Returns the date and time of the location that the user long-clicked on.
+- `submit(events: List<WeekViewDisplayable<T>>)`: Submits a new list of `WeekViewDisplayable` elements to the adapter. Previously submitted events of the same month are replaced completely.
+- `onLoadMore(startDate: Calendar, endDate: Calendar)`: Called whenever `WeekView` needs to fetch `WeekViewDisplayable` elements of a given month in order to allow for a smooth scrolling experience.
+- `onRangeChanged(firstVisibleDate: Calendar, lastVisibleDate: Calendar)`: Called whenever the range of dates visible in `WeekView` changes.
+- `refresh()`: Refreshes the `WeekViewDisplayable` elements presented by this adapter. All cached elements will be removed and a call to `onLoadMore` will be triggered.
 
 ---
 
 ## `JodaTime`, `JSR310` and `ThreeTenABP` modules
 
-The following properties are accessible via `weekView.adapter`:
-
 ### Properties
 
-#### `minDate: LocalDate?`
+#### `minDateAsLocalDate: LocalDate?`
 Returns the minimum date that `WeekView` will display as a `LocalDate`, or `null` if none is set. Dates before this date will not be shown.
 
-#### `maxDate: LocalDate?`
+#### `maxDateAsLocalDate: LocalDate?`
 Returns the maximum date that `WeekView` will display as a `LocalDate`, or `null` if none is set. Dates after this date will not be shown.
 
-#### `firstVisibleDate: LocalDate?`
+#### `firstVisibleDateAsLocalDate: LocalDate`
 Returns the first visible date as a `LocalDate`
 
-#### `lastVisibleDate: LocalDate?`
+#### `lastVisibleDateAsLocalDate: LocalDate`
 Returns the last visible date as a `LocalDate`.
 
 ### Methods
 
 #### `goToDate(date: LocalDate)`
 Shows a specific date. If it is before `minDate` or after `maxDate`, these will be shown instead.
+
+#### `setDateFormatter(formatter: (LocalDate) -> String)`
+Sets the provided closure as the current date formatter.
+
+### Adapters
+
+#### JodaTime
+Use `WeekViewSimpleAdapterJodaTime<T>` and `WeekViewPagingAdapterJodaTime<T>` for JodaTime-specific method overrides.
+
+#### JSR310
+Use `WeekViewSimpleAdapterJsr310<T>` and `WeekViewPagingAdapterJsr310<T>` for JSR310-specific method overrides.
+
+#### ThreeTenABP
+Use `WeekViewSimpleAdapterThreeTenAbp<T>` and `WeekViewPagingAdapterThreeTenAbp<T>`for ThreeTenABP-specific method overrides.

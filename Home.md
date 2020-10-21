@@ -157,7 +157,7 @@ class PagingActivity : AppCompatActivity() {
 }
 
 class MyCustomAdapter(
-  private val loadMoreHandler: (startDate: LocalDate, endDate: LocalDate) -> Unit
+  private val loadMoreHandler: (startDate: Calendar, endDate: Calendar) -> Unit
 ) : WeekView.PagingAdapter<Event>() {
   override fun onLoadMore(startDate: Calendar, endDate: Calendar) {
     loadMoreHandler(startDate, endDate)

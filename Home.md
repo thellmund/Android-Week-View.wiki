@@ -14,15 +14,15 @@ allprojects {
 Then, add the dependency for `WeekView` to your module-level `build.gradle` file.
 
 ```groovy
-implementation 'com.github.thellmund.Android-Week-View:core:5.0.0'
+implementation 'com.github.thellmund.Android-Week-View:core:5.0.1'
 ```
 
 If you use [JodaTime](https://github.com/dlew/joda-time-android), the [Java 8 Date API (JSR310)](https://www.oracle.com/technetwork/articles/java/jf14-date-time-2125367.html) or [ThreeTenABP](https://github.com/JakeWharton/ThreeTenABP), you can add the following additional dependencies to use `LocalDate` and `LocalDateTime` instead of `Calendar`.
 
 ```groovy
-implementation 'com.github.thellmund.Android-Week-View:jodatime:5.0.0'
-implementation 'com.github.thellmund.Android-Week-View:jsr310:5.0.0'
-implementation 'com.github.thellmund.Android-Week-View:threetenabp:5.0.0'
+implementation 'com.github.thellmund.Android-Week-View:jodatime:5.0.1'
+implementation 'com.github.thellmund.Android-Week-View:jsr310:5.0.1'
+implementation 'com.github.thellmund.Android-Week-View:threetenabp:5.0.1'
 ```
 
 ## Usage

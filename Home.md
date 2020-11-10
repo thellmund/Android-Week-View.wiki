@@ -1,4 +1,4 @@
-## Getting started with Week View
+## Getting started with WeekView
 
 Add the JitPack repository to your project-level `build.gradle` file.
 
@@ -11,7 +11,22 @@ allprojects {
 }
 ```
 
-Then, add the dependency for `WeekView` to your module-level `build.gradle` file.
+WeekView requires at minimum Java 8 and Android API 15. Make sure you include the following in your module-level `build.gradle` file.
+
+```groovy
+android {
+  // ...
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+  kotlinOptions {
+    jvmTarget = "1.8"
+  }
+}
+```
+
+Then, add the dependency for WeekView to your module-level `build.gradle` file.
 
 ```groovy
 implementation 'com.github.thellmund.Android-Week-View:core:5.0.2'
@@ -27,19 +42,19 @@ implementation 'com.github.thellmund.Android-Week-View:threetenabp:5.0.2'
 
 ## Usage
 
-To use `WeekView`, perform the following steps: 
-1. Add `WeekView` to your XML layout file
+To use WeekView, perform the following steps: 
+1. Add WeekView to your XML layout file
 2. Make your data class implement `WeekViewDisplayable`
-3. Provide data to `WeekView`
-4. Interact with `WeekView`
+3. Provide data to WeekView
+4. Interact with WeekView
 
 Finally, I recommend to become familiar with the [WeekView nomenclature](https://github.com/thellmund/Android-Week-View/wiki/Nomenclature).
 
 ---
 
-### 1. Add `WeekView` to your layout
+### 1. Add WeekView to your layout
 
-You need to add a `WeekView` in your XML layout file. You can customize the appearance [with these attributes](https://github.com/thellmund/Android-Week-View/wiki/Customization-Attributes). 
+You need to add WeekView in your XML layout file. You can customize the appearance [with these attributes](https://github.com/thellmund/Android-Week-View/wiki/Customization-Attributes). 
 
 **Tip**: Whenever you make changes, the layout preview in Android Studio will update automatically.
 
@@ -67,7 +82,7 @@ You need to add a `WeekView` in your XML layout file. You can customize the appe
 
 ### 2. Make your data class implement `WeekViewDisplayable`
 
-Imagine you have a data class `Event` that you want to display in `WeekView`. To do so, make it conform to `WeekViewDisplayable<Event>`. In `toWeekViewEvent()`, construct a `WeekViewEvent<T>` by using `WeekViewEvent.Style.Builder` and `WeekViewEvent.Builder`.
+Imagine you have a data class `Event` that you want to display in WeekView. To do so, make it conform to `WeekViewDisplayable<Event>`. In `toWeekViewEvent()`, construct a `WeekViewEvent<T>` by using `WeekViewEvent.Style.Builder` and `WeekViewEvent.Builder`.
 
 ```kotlin
 data class Event(
@@ -105,13 +120,13 @@ data class Event(
 
 ---
 
-#### 3. Provide data to `WeekView`
+#### 3. Provide data to WeekView
 
-To provide data to `WeekView`, you need to hook up `WeekView` with an adapter. `WeekView.SimpleAdapter` and `WeekView.PagingAdapter` are available out-of-the-box, but you can also create your own.
+To provide data to WeekView, you need to hook up WeekView with an adapter. `WeekView.SimpleAdapter` and `WeekView.PagingAdapter` are available out-of-the-box, but you can also create your own.
 
 ##### Simple Adapter
 
-This adapter allows to submit a single list of elements to `WeekView`. Whenever you submit a new list, the previously submitted list will be removed.
+This adapter allows to submit a single list of elements to WeekView. Whenever you submit a new list, the previously submitted list will be removed.
 
 ```kotlin
 class BasicActivity : AppCompatActivity() {
@@ -133,7 +148,7 @@ class BasicActivity : AppCompatActivity() {
 
 ##### Paging Adapter
 
-This adapter allows to submit elements to `WeekView` in a paginated way. Previously submitted elements are cached. If the user scrolls to a date range that hasn’t been cached, a callback to `onLoadMore` will be dispatched.
+This adapter allows to submit elements to WeekView in a paginated way. Previously submitted elements are cached. If the user scrolls to a date range that hasn’t been cached, a callback to `onLoadMore` will be dispatched.
 
 ```kotlin
 class PagingActivity : AppCompatActivity() {
@@ -167,7 +182,7 @@ class MyCustomAdapter(
 
 ##### JodaTime, JSR310 and ThreeTenABP
 
-If you use `WeekView` with [JodaTime](https://github.com/dlew/joda-time-android), the [Java 8 Date API (JSR310)](https://www.oracle.com/technetwork/articles/java/jf14-date-time-2125367.html) or [ThreeTenABP](https://github.com/JakeWharton/ThreeTenABP), you can use custom adapters instead of `WeekView.SimpleAdapter<T>` and `WeekView.PagingAdapter<T>`.
+If you use WeekView with [JodaTime](https://github.com/dlew/joda-time-android), the [Java 8 Date API (JSR310)](https://www.oracle.com/technetwork/articles/java/jf14-date-time-2125367.html) or [ThreeTenABP](https://github.com/JakeWharton/ThreeTenABP), you can use custom adapters instead of `WeekView.SimpleAdapter<T>` and `WeekView.PagingAdapter<T>`.
 
 - **JodaTime**: Use `WeekViewSimpleAdapterJodaTime<T>` and `WeekViewPagingAdapterJodaTime<T>`.
 - **JSR310**: Use `WeekViewSimpleAdapterJsr310<T>` and `WeekViewPagingAdapterJsr310<T>`.
@@ -175,9 +190,9 @@ If you use `WeekView` with [JodaTime](https://github.com/dlew/joda-time-android)
 
 ---
 
-### 4. Interact with `WeekView`
+### 4. Interact with WeekView
 
-You can enable interaction with `WeekView` by extending each adapter and overriding any of the following methods: 
+You can enable interaction with WeekView by extending each adapter and overriding any of the following methods: 
 
 ```kotlin
 class MyCustomAdapter : WeekView.SimpleAdapter<T>() {

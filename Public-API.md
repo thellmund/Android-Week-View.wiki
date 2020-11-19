@@ -305,6 +305,7 @@ Sets the provided `TimeFormatter` as the current time formatter. `TimeFormatter`
 ### Adapters
 
 #### `WeekView.SimpleAdapter<T>`
+- `onCreateEntity(item: T)`: Return a `WeekViewEntity` that will be rendered in the `WeekView` that is associated with this adapter.
 - `onEventClick(data: T)`: Returns the data of the `WeekViewEvent` that the user clicked on.
 - `onEventClick(data: T, bounds: RectF)`: Returns the data of the `WeekViewEvent` that the user clicked on as well as the bounds of the `EventChip` in which it is displayed.
 - `onEventLongClick(data: T)`: Returns the data of the `WeekViewEvent` that the user long-clicked on.
@@ -315,6 +316,7 @@ Sets the provided `TimeFormatter` as the current time formatter. `TimeFormatter`
 - `onRangeChanged(firstVisibleDate: Calendar, lastVisibleDate: Calendar)`: Called whenever the range of dates visible in `WeekView` changes.
 
 #### `WeekView.PagingAdapter<T>`
+- `onCreateEntity(item: T)`: Return a `WeekViewEntity` that will be rendered in the `WeekView` that is associated with this adapter.
 - `onEventClick(data: T)`: Returns the data of the `WeekViewEvent` that the user clicked on.
 - `onEventClick(data: T, bounds: RectF)`: Returns the data of the `WeekViewEvent` that the user clicked on as well as the bounds of the `EventChip` in which it is displayed.
 - `onEventLongClick(data: T)`: Returns the data of the `WeekViewEvent` that the user long-clicked on.

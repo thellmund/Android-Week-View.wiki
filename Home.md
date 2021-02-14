@@ -29,21 +29,28 @@ android {
 Then, add the dependency for WeekView to your module-level `build.gradle` file.
 
 ```groovy
-implementation 'com.github.thellmund.Android-Week-View:core:5.2.3'
+implementation 'com.github.thellmund.Android-Week-View:core:5.2.4'
 ```
 
-If you use [JodaTime](https://github.com/dlew/joda-time-android), the [Java 8 Date API (JSR310)](https://www.oracle.com/technetwork/articles/java/jf14-date-time-2125367.html) or [ThreeTenABP](https://github.com/JakeWharton/ThreeTenABP), you can add the following additional dependencies to use `LocalDate` and `LocalDateTime` instead of `Calendar`.
+If you use the [Java 8 Date/Time API (JSR310)](https://www.oracle.com/technetwork/articles/java/jf14-date-time-2125367.html), [JodaTime](https://github.com/dlew/joda-time-android) or [ThreeTenABP](https://github.com/JakeWharton/ThreeTenABP), you can add the following additional dependencies to use `LocalDate` and `LocalDateTime` instead of `Calendar`.
+
+**Note**: JodaTime and ThreeTenABP are no longer actively maintained. It’s best to opt for the Java 8 Date/Time API and [core library desugaring](https://developer.android.com/studio/write/java8-support#library-desugaring).
 
 ```groovy
-implementation 'com.github.thellmund.Android-Week-View:jodatime:5.2.3'
-implementation 'com.github.thellmund.Android-Week-View:jsr310:5.2.3'
-implementation 'com.github.thellmund.Android-Week-View:threetenabp:5.2.3'
+// Add this module to use WeekView with the Java 8 Date/Time API. This module
+// uses core library desugaring, making it available on API 21 and above.
+implementation 'com.github.thellmund.Android-Week-View:jsr310:5.2.4'
+
+// The development of JodaTime and ThreeTenABP are winding down. 
+// It’s best to opt for the Java 8 Date/Time API.
+implementation 'com.github.thellmund.Android-Week-View:jodatime:5.2.4'
+implementation 'com.github.thellmund.Android-Week-View:threetenabp:5.2.4'
 ```
 
 To allow emojis in the titles and subtitles of your events, add the following dependency.
 
 ```groovy
-implementation 'com.github.thellmund.Android-Week-View:emoji:5.2.3'
+implementation 'com.github.thellmund.Android-Week-View:emoji:5.2.4'
 ```
 
 
